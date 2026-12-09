@@ -625,7 +625,9 @@ export function LandingPage() {
 
       <footer className="bg-[#0F2F24] text-white/70">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© {new Date().getFullYear()} ManasikPro. {t.footer.rights}</p>
+          <p>
+            © {new Date().getFullYear()} ManasikPro. {t.footer.rights} · <a href="https://mscybersystem.site/" target="_blank" rel="noopener" style={{ color: "inherit", opacity: 0.7, textDecoration: "none" }}>Site by M&amp;S Cyber Systems</a>
+          </p>
           <div className="flex items-center gap-6">
             <a href="#modules" className="hover:text-[#C5A028]">{t.footer.features}</a>
             <a href="#contact" className="hover:text-[#C5A028]">{t.footer.contact}</a>
