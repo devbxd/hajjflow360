@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SESSION_COOKIE, verifySessionToken } from '@/lib/auth/session';
+import { SITE_DOWN, SITE_DOWN_HTML } from '@/lib/siteDown';
 
 // Always public, regardless of login state — a visitor should see it either way.
 const ALWAYS_PUBLIC_PATHS = ['/', '/showcase', '/hero-video.mp4'];
@@ -7,6 +8,13 @@ const ALWAYS_PUBLIC_PATHS = ['/', '/showcase', '/hero-video.mp4'];
 const LOGGED_OUT_ONLY_PATHS = ['/login'];
 
 export async function middleware(req: NextRequest) {
+  if (SITE_DOWN) {
+    return new NextResponse(SITE_DOWN_HTML, {
+      status: 500,
+      headers: { 'content-type': 'text/html; charset=UTF-8', 'cache-control': 'no-store' },
+    });
+  }
+
   const { pathname } = req.nextUrl;
 
   if (
